@@ -43,7 +43,7 @@ jobs:
           # The tag is about to be consumed by steps running with contents:write.
           # Git ref names may legally contain shell metacharacters, so only the
           # shape yt-dlp actually publishes (YYYY.MM.DD[.N]) is allowed through.
-          printf '%s' "$latest" | grep -Eq '^[0-9]{4}\.[0-9]{2}\.[0-9]{2}(\.[0-9]+)?$' || {
+          [[ "$latest" =~ ^[0-9]{4}\.[0-9]{2}\.[0-9]{2}(\.[0-9]+)?$ ]] || {
             echo "refusing upstream tag with unexpected format: $latest" >&2; exit 1; }
           echo "current=$current" >> "$GITHUB_OUTPUT"
           echo "latest=$latest"   >> "$GITHUB_OUTPUT"
